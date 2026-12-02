@@ -2,7 +2,7 @@ module.exports =
   pkg:
     name: 'wordcloud', version: '0.0.1'
     # lite: 不帶 d3 的 base ( 見 @plotdb/chart utils )
-    extend: {name: "@makechart/base", path: "lite/index.html"}
+    extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     # d3-cloud 的 build 已內含 d3-dispatch, 不需要 d3 core
     dependencies: [
       {name: "d3-cloud", version: "1.2.5", path: "build/d3.layout.cloud.js", async: false}
