@@ -6,6 +6,8 @@ small = <[pebble lantern orbit velvet meadow thistle ember quill harbor cinder w
 mk = (n) -> raw: words.slice(0, n).map((text, i) -> {text, value: 1.5 * i + 10}), binding: {value: {key: \value}, text: {key: \text}}
 # 排版是非同步的 ( d3-cloud 的 timer ), 等它跑完
 layout = (c, ctx) -> ctx.wait 1500
+# 上傳的形狀: 一個三角形的 svg
+tri = "data:image/svg+xml;base64," + btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path d="M50 0L100 100H0Z"/></svg>')
 
 mctest.suite do
   size: [480, 360]
@@ -26,3 +28,8 @@ mctest.suite do
     * name: "rotate", data: \many, config: {cloud: {rotate: {angle: 30, variant: 30}}}, steps: layout
     * name: "random-color", data: \few, config: {color: {random: true}}, steps: layout
     * name: "palette", data: \few, config: {palette: {colors: <[#f00 #0a0 #00f]>}}, steps: layout
+    * name: "shape-circle", data: \mixed, config: {shape: {preset: \circle}}, steps: layout
+    * name: "shape-heart-show", data: \mixed, config: {shape: {preset: \heart, show: true}}, steps: layout
+    * name: "shape-upload", data: \mixed, config: {shape: {preset: \circle, image: [{dataurl: tri}], show: true}}, steps: layout
+    * name: "font-auto-heart", data: \mixed, config: {shape: {preset: \heart}, font: {size: 200, auto: true}}, steps: layout
+    * name: "font-auto-rect", data: \mixed, config: {font: {size: 200, auto: true}}, steps: layout
