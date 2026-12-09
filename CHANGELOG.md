@@ -1,5 +1,20 @@
 # Change Logs
 
+## v0.0.7
+
+ - add `shape`: keep the words inside a shape
+   - `shape.preset`: `none` ( default, the whole chart ), `circle`, `heart`, `star`, `cloud`
+   - `shape.image`: upload an image ( SVG or PNG ) as the shape, overriding the preset
+   - `shape.show` / `shape.opacity`: draw the shape behind the words
+   - words are laid out by our own bitmap layout when a shape is used; without a shape, d3-cloud is used as before
+ - `samples(o)` / `sample(o)` ( @plotdb/chart samples spec ): four sample sets ( `fill`, `mixed`, `few`, `even` ), labels and words in English or Chinese ( zh-TW ) by `o.lng`. the default ( first ) one, `fill`, has many words and brings `cfg` ( heart shape, auto font size up to 128 )
+ - add `font.auto`: fill the chart ( or the shape ) - the font size ( up to `font.size` ) is estimated from the area of
+   the shape and of the words, so the words cover about 80% of it, and laid out once ( shrunk and laid out again,
+   at most three times, if any of the top 10% words doesn't fit ). small words may be dropped. uses our own layout,
+   with the whole chart as the shape when there is none
+ - add test cases for shapes and `font.auto`
+
+
 ## v0.0.6
 
  - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
