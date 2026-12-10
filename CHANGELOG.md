@@ -1,5 +1,9 @@
 # Change Logs
 
+## v0.0.8
+
+ - add style presets ( `mod.styles` ): `default`, `horizontal`, `circle`, `heart`, `dark` ( dark background with a bright palette )
+
 ## v0.0.7
 
  - add `shape`: keep the words inside a shape

@@ -1,6 +1,6 @@
 module.exports =
   pkg:
-    name: 'wordcloud', version: '0.0.1'
+    name: 'wordcloud', version: '0.0.8'
     # lite: 不帶 d3 的 base ( 見 @plotdb/chart utils )
     extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     # d3-cloud 的 build 已內含 d3-dispatch, 不需要 d3 core
@@ -285,6 +285,29 @@ mod = ({ctx, root}) ->
     if set.cfg => ret.cfg = set.cfg
     ret
 
+  # 樣式預設集: 網站先把設定重設成預設值, 再深度合併 config. 所以只寫跟預設不同的部分
+  styles:
+    * id: \default, name: {en: "Default", "zh-TW": "預設"}, config: {}
+    # 全部水平, 不旋轉, 最好讀
+    * id: \horizontal, name: {en: "Horizontal", "zh-TW": "水平"}
+      config: cloud: {rotate: {angle: 0, variant: 0}, padding: 3}
+    # 排成圓形, 字級自動放到剛好塞滿
+    * id: \circle, name: {en: "Circle", "zh-TW": "圓形"}
+      config:
+        shape: {preset: \circle}
+        font: {size: 120, auto: true}
+        cloud: {rotate: {variant: 0}}
+    # 排成愛心, 後面淡淡畫出形狀
+    * id: \heart, name: {en: "Heart", "zh-TW": "愛心"}
+      config:
+        shape: {preset: \heart, show: true, opacity: 0.08}
+        font: {size: 120, auto: true}
+    # 深色底配亮色: 預設的彩虹色階兩端 ( 深紅、深藍 ) 在深底上看不見, 換一組亮的
+    * id: \dark, name: {en: "Dark", "zh-TW": "深色"}
+      config:
+        background: \#1d2125
+        palette: {colors: <[#48cae4 #90e0ef #ffd166 #ff9f1c #ff5d8f]>}
+        cloud: {padding: 3}
   config:
     palette: type: \palette, desc: {en: "colors of the words, picked by each word's value; without one, a rainbow scale is used", "zh-TW": "文字的配色，依各個詞的數值取色；沒有設定時使用彩虹色階"}
     color:

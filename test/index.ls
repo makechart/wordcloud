@@ -33,3 +33,14 @@ mctest.suite do
     * name: "shape-upload", data: \mixed, config: {shape: {preset: \circle, image: [{dataurl: tri}], show: true}}, steps: layout
     * name: "font-auto-heart", data: \mixed, config: {shape: {preset: \heart}, font: {size: 200, auto: true}}, steps: layout
     * name: "font-auto-rect", data: \mixed, config: {font: {size: 200, auto: true}}, steps: layout
+
+# 樣式預設集 ( mod.styles ): 直接拿 mod 裡的 config 套, 跟網站一樣只合併部分設定. 套完要等重新排版
+style = (id) -> (c) ->
+  c.config c.mod.styles.find(-> it.id == id).config
+  c.resize!
+  c.render!
+mctest.suite do
+  size: [480, 360]
+  data: {mixed: {raw: mk(26).raw ++ small.map((text, i) -> {text, value: 1 + (i % 5) * 0.5}), binding: {value: {key: \value}, text: {key: \text}}}}
+  cases: <[default horizontal circle heart dark]>.map (id) ->
+    name: "style-#id", data: \mixed, steps: [layout, style(id), layout]
